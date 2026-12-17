@@ -9,10 +9,9 @@ data "google_container_engine_versions" "gke_version" {
 }
 
 resource "google_container_cluster" "engineering" {
-  name     = var.cluster_name
-  location = data.google_compute_zones.available.names.0
-
-  ip_allocation_policy {}
+  name                = var.cluster_name
+  location            = data.google_compute_zones.available.names.0
+  deletion_protection = false
 }
 
 resource "google_container_node_pool" "engineering_preemptible_nodes" {
